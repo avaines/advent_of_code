@@ -85,8 +85,6 @@ if __name__ == "__main__":
             TEMPLATE_DIR = f"{YEAR_DIR}/shared/template-py"
         case "js":
             TEMPLATE_DIR = f"{YEAR_DIR}/shared/template-js"
-        case "go":
-            TEMPLATE_DIR = f"{YEAR_DIR}/shared/template-go"
         case _:
             print(f"Unsupported language: {args.language}")
             sys.exit(1)
