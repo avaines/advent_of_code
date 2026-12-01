@@ -10,7 +10,8 @@
             "request": "launch",
             "program": "${file}",
             "cwd": "${fileDirname}",
-            "console": "integratedTerminal"
+            "console": "integratedTerminal",
+            "python": "${userHome}/.pyenv/versions/3.15.2/envs/adventofcode/bin/python"
         },
         {
             "name": "Node.js",

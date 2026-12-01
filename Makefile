@@ -24,7 +24,7 @@ SHELL := /bin/zsh
 
 PYTHON_VERSION = 3.15
 PYTHON_ENV_NAME = adventofcode
-NPM_VERSION = 22
+NPM_VERSION = 26
 
 .PHONY: setup today aoc
 

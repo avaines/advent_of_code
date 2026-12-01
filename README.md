@@ -209,7 +209,7 @@ make aoc LANGUAGE=python YEAR=2026 DAY=1
 
 | Day  | Part 1 | Part 2 |
 |------|--------|--------|
-|  1   |  |  |
+|  1   | :star: | :star: |
 |  2   |  |  |
 |  3   |  |  |
 |  4   |  |  |
