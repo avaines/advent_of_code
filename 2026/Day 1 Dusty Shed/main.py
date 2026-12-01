@@ -1,6 +1,5 @@
 # pylint: disable-all
 # Import AOC Common
-import copy
 import os
 import sys
 import time
@@ -17,50 +16,40 @@ if USE_REAL_DATA: aoc_common.get_aoc_puzzle_data()
 INPUT_FILENAME  = "%s/input.txt" % os.path.dirname(os.path.realpath(__file__))
 SAMPLE_FILENAME = "%s/sample.txt" % os.path.dirname(os.path.realpath(__file__))
 
-def most_common_item(lst):
-    data = Counter(lst)
-    return data.most_common(1)[0]
-
-def least_common_item(lst):
-    data = Counter(lst)
-    return data.most_common()[-1]
-
 
 def part1(input):
-    first = most_common_item(input)[0]
+    data = Counter(input)
+    commonality = data.most_common(3)
 
-    input = [x for x in input if x != first]
-    second = most_common_item(input)[0]
+    first = commonality[0][0]
+    second = commonality[1][0]
+    third = commonality[2][0]
 
-    input = [x for x in input if x != second]
-    third = most_common_item(input)[0]
     if P1_DEBUG: print(first, second, third)
     return int(first) * int(second) * int(third)
 
 
 def part2(input):
-    thingamabobs = least_common_item(input)[0]
+    data = Counter(input)
+    commonality = data.most_common()[-3:]
 
-    input = [x for x in input if x != thingamabobs]
-    thingamajigs = least_common_item(input)[0]
-
-    input = [x for x in input if x != thingamajigs]
-    screws = least_common_item(input)[0]
+    thingamabobs = commonality[0][0]
+    thingamajigs = commonality[1][0]
+    screws = commonality[2][0]
 
     if P2_DEBUG: print(thingamabobs, thingamajigs, screws)
     return int(thingamabobs) * int(thingamajigs) * int(screws)
-
 
 
 if __name__ == '__main__':
     parsed_input = aoc_common.import_file_single_new_line(INPUT_FILENAME if USE_REAL_DATA else SAMPLE_FILENAME)
 
     start_time_part1 = time.time()
-    part_1 = part1(copy.deepcopy(parsed_input))
+    part_1 = part1(parsed_input)
     end_time_part1 = time.time()
 
     start_time_part2 = time.time()
-    part_2 = part2(copy.deepcopy(parsed_input))
+    part_2 = part2(parsed_input)
     end_time_part2 = time.time()
 
     print("# # # SOLUTIONS # # #")
