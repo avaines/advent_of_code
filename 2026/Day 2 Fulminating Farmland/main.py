@@ -25,26 +25,24 @@ waypoints = {"r":0,
              "v":5}
 
 def part1(input):
-    steps = 0
+    steps = [waypoints[i] for i in input]
+    total = 0
     cur_pos = 0
 
-    for next_pos in input:
-        dist = (waypoints[next_pos] - cur_pos) % len(waypoints)
-        if dist == 0:
-            steps += len(waypoints)
-        else:
-            cur_pos = waypoints[next_pos]
-            steps += dist
+    for s in steps:
+        total += (s - cur_pos+6) % len(waypoints) or 6 # ('or 6' if the modulo is 0, add 6 instead)
+        cur_pos = s
 
-    if P1_DEBUG: print(f"Doing Part 1 things")
-    return steps
+    return total
 
 
 def part2(input):
+    steps = [waypoints[i] for i in input]
 
-   if P2_DEBUG: print(f"Doing Part 2 things")
-   return steps
+    steps_per_colour_index = [steps.count(i) for i in range(6)] # Check instructions there are per colour
 
+    # assume it travel a full lap each time and drop 5 for the last lap
+    return sum(steps_per_colour_index)*6-5
 
 
 if __name__ == '__main__':
@@ -55,7 +53,7 @@ if __name__ == '__main__':
     end_time_part1 = time.time()
 
     start_time_part2 = time.time()
-    part_2 = part2(parsed_input)
+    part_2 = part2(list(parsed_input[0]))
     end_time_part2 = time.time()
 
     print("# # # SOLUTIONS # # #")
