@@ -88,7 +88,7 @@ def part2(input):
                         and input[bottom_left_row][bottom_left_col] == "#"
                         and input[bottom_right_row][bottom_right_col] == "#"):
                         tree_squares += 1
-                        if P2_DEBUG: print(f"Found rotated square with top left at ({r}, {c}) and top right corner at ({r2}, {c2})")    
+                        if P2_DEBUG: print(f"Found rotated square with top left at ({r}, {c}) and top right corner at ({r2}, {c2})")
 
     return tree_squares
 
