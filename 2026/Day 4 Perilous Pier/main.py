@@ -1,10 +1,8 @@
 # pylint: disable-all
 # Import AOC Common
-from ast import pattern
 import os
 import sys
 import time
-import itertools
 sys.path.append("../")
 from shared import aoc_common #, aoc_algorithms, aoc_grid_tools
 
