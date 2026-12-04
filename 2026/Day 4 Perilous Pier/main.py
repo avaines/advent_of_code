@@ -54,8 +54,7 @@ def part1(input):
 
 
 def part2(input):
-    if P2_DEBUG: print(f"Doing Part 2 things")
-    return "part 2 answer"
+    return part1(["".join(input)])
 
 
 if __name__ == '__main__':
@@ -66,8 +65,7 @@ if __name__ == '__main__':
     end_time_part1 = time.time()
 
     start_time_part2 = time.time()
-    joined_lines = ["".join(parsed_input)]
-    part_2 = part1(joined_lines)
+    part_2 = part2(parsed_input)
     end_time_part2 = time.time()
 
     print("# # # SOLUTIONS # # #")
